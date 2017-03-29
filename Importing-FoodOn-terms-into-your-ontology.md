@@ -1,6 +1,6 @@
 We recognize that FoodOn itself is a very large ontology, especially if one works with some variants like foodon_siren.owl. For reuse it becomes important to just select the terms and axioms one needs for a smaller import file.
 
-Lets say one has the task of creating an ontology import file to import selected FoodOn terms into one's ontology. The [Ontofox](http://ontofox.hegroup.org/) ontology import file service is a convenient tool to enter them into by hand directly, and retrieve the OWL file equivalent that includes annotation (label, description) and other axioms you are interested in.  The Ontofox specification file it generates can then be reused in the future to import updated versions of those terms.  Here is an example specification file:
+Lets say one has the task of creating an ontology import file to import selected FoodOn terms into one's ontology. The [Ontofox](http://ontofox.hegroup.org/) ontology import file service is a convenient tool to enter term ids into, and retrieve the OWL file equivalent that includes annotation (label, description) and other axioms you are interested in.  The Ontofox specification file it generates can then be reused in the future to import updated versions of those terms.  Here is an example specification file:
 
     [URI of the OWL(RDF/XML) output file]
     http://purl.obolibrary.org/obo/[my ontology name]/imports/foodon_import.owl#
