@@ -30,9 +30,9 @@ Lets say one has the task of creating an ontology import file to import selected
 
 Say one wants to import a whole tree of terms from FoodOn.  A current limitation with Ontofox is that it won't package up all underlying terms for a given term id that you enter there, like FOODON_03411564 = "food source".  Similarly, although Stanford Protégé OWL ontology editor has a way of enabling one to select classes and make a new ontology out of selected classes, each item has to be selected manually in their interface, which is painful when there are thousands of items descended from a root item that one wants to import.
 
-The "Texas Chainsaw Massacre" approach can work in a pinch: load up FoodOn in Protégé, delete all the items one doesn't want by using the [X] option at top of Class tab above hierarchy display.  Use the "(o) delete _______ and asserted descended classes" option. But this is not a good way to use the resource as it updates over time.
+The "Texas Chainsaw Massacre" approach can work in a pinch: load up FoodOn in Protégé, delete all the items one doesn't want by using the [X] option at top of Class tab above hierarchy display.  Use the "(o) delete _______ and asserted descended classes" option. But this is not a convenient way to use FoodOn over time since this culling would have to be redone.
 
-Instead, we suggest using a combination of Ontofox and the following SPARQL query in Protégé 5. (You may need to load the "SPARQL Query" plugin; the builtin protégé "SPARQL" tab doesn't work on my mac; finally, when you click on that tab, it can take a while to show a default query and cursor because it is running some check on the ontology first).
+Instead, we suggest using a combination of Ontofox and the following SPARQL query in Protégé 5. (One may need to load the "SPARQL Query" plugin; the builtin protégé "SPARQL" tab doesn't work on my mac; finally, be patient when clicking on that tab since it can take a while to show a default query and cursor because it is running some check on the ontology first).
 
 This query retrieves all underlying terms for the given top classes.  Add more top-level FoodOn ids and/or make them more specific if desired.
 
@@ -50,7 +50,7 @@ This query retrieves all underlying terms for the given top classes.  Add more t
     	}
     ORDER BY ?parent ?label ?uiLabel
 
-Below is a more precise query that gets only the "leaf" term ids, and so skips label and definition etc.  We use these results in the Ontofox form/specification file below, and we tell Ontofox to retrieve all parent terms:
+Below is a more precise query that gets only the "leaf" term ids, and so skips label and definition etc.  We insert these results in the Ontofox form/specification file "[Low level source term URIs]" section, and we tell Ontofox to retrieve all parent terms with the "includeAllIntermediates" parameter.
 
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
     PREFIX obo: <http://purl.obolibrary.org/obo/>
