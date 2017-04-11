@@ -1,6 +1,6 @@
 We recognize that FoodOn itself is a very large ontology, especially if one works with some variants like foodon_siren.owl. For reuse it becomes important to just select the terms and axioms one needs for a smaller import file.
 
-##Using Ontofox
+## Using Ontofox
 
 Lets say you want to import selected FoodOn terms into an ontology. The [Ontofox](http://ontofox.hegroup.org/) ontology import file service is a convenient tool to enter term ids into, and retrieve the OWL file equivalent that includes annotation (label, description) and other axioms you are interested in.  The Ontofox specification file it generates can then be reused in the future to import updated versions of those terms.  Here is an example specification file (these parameters can also be entered into the Ontofox web form itself):
 
@@ -29,13 +29,13 @@ Lets say you want to import selected FoodOn terms into an ontology. The [Ontofox
 
 This will create an import file containing the entire tree of "food source" (FOODON_03411564) terms from FoodOn.  
 
-##Using Protégé
+## Using Protégé
 
 To some extent one can do the same thing when editing FoodOn with the Stanford Protégé OWL ontology editor.  It has a way of enabling one to select classes and make a new ontology out of selected classes. However, each item has to be selected manually in their interface, which is painful when there are thousands of items descended from a root item that one wants to import.
 
 The "Texas Chainsaw Massacre" approach can also work in a pinch: load up FoodOn in Protégé, delete all the items one doesn't want by using the [X] option at top of Class tab above hierarchy display.  Use the "(o) delete _______ and asserted descended classes" option. But this is not a convenient way to use FoodOn over time since this culling would have to be redone.
 
-##Using SPARQL + Ontofox
+## Using SPARQL + Ontofox
 
 One can use a combination of Ontofox and the following SPARQL query in Protégé 5 to achieve term selections in a way Ontofox doesn't support out of the box. (One may need to load the "SPARQL Query" plugin; the builtin protégé "SPARQL" tab doesn't work on my mac; finally, be patient when clicking on that tab since it can take a while to show a default query and cursor because it is running some check on the ontology first).
 
