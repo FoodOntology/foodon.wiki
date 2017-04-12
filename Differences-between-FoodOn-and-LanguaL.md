@@ -1,4 +1,4 @@
-FoodOn is not quite an exact replication of LanguaL into the OWL ontology format because of some different capabilities OWL has.
+FoodOn is not quite an exact replication of LanguaL into the OWL ontology format because of some different capabilities OWL has. (Details on LanguaL's design are [here](http://www.langual.org/langual_Literature.asp) ).
 
 * There are a number of cases where LanguaL has "**[facet X] not used**" and "**[facet X term] not known**" terms, e.g. "Packing medium not used".  In FoodOn we don't mention a facet if it isn't relevant, so we have deprecated all such "not used" and "not known" terms.  If a facet term is relevant, we use it; if it isn't known whether or not a food can be described by a particular facet term, but we know the parent category is pertinent, we just reference the parent category. So, when describing a food we wouldn't say "Cut of meat not known"; instead we'd say "Cut of meat".  This enables a reasoner to know that the entity being described is a cut of meat, which allows that some subclass of cut of meat is pertinent (or some other cut of meat not listed).
 
