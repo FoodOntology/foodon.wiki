@@ -5,7 +5,7 @@ The **/src/ontology/foodon-edit.owl** is the main OWL file to be edited using Pr
 ## To regenerate the files
 
 1) Open a linux terminal and cd to the FoodOn github repo's /src/ontology/ folder
-2) type "make" to generate the /src/ontology/foodon.owl file.  This also updates any /imports/ .owl files based on changes to their [ontology]_ontofox.txt specification files.
+2) type "make" to generate the /src/ontology/foodon.owl file.  This also updates any /imports/ .owl files based on changes to their [ontology]_ontofox.txt specification files - according to a list given in the Makefile file.
 3) type "make prepare_release" to generate the root folder foodon.owl file and copy all the /src/imports/ .owl files to the main /imports/ folder.
 
 #### To update LanguaL (once a year, say)
