@@ -37,7 +37,7 @@ The "Texas Chainsaw Massacre" approach can also work in a pinch: load up FoodOn 
 
 ## Using SPARQL + Ontofox
 
-One can use a combination of Ontofox and the following SPARQL query in Protégé 5 to achieve term selections in a way Ontofox doesn't support out of the box. (One may need to load the "SPARQL Query" plugin; the builtin protégé "SPARQL" tab doesn't work on my mac; finally, be patient when clicking on that tab since it can take a while to show a default query and cursor because it is running some check on the ontology first).
+One can use a combination of Ontofox and the following SPARQL query in Protégé 5 to achieve term selections in a way Ontofox doesn't support out of the box. (One may need to load the "SPARQL Query" plugin; the builtin protégé "SPARQL" tab doesn't work on my mac). Note however that clicking on the "SPARQL Query" tab can take a long time to respond with a display of a default query and cursor because it is running some check on the ontology first. This could be alleviated by not importing the "foodon food product" branch (foodon_product_import.owl). (In the future we will offer a smaller core food product import file that will be faster to query.)
 
 This query retrieves all underlying terms for the given top classes.  Add more top-level FoodOn ids and/or make them more specific if desired.
 
