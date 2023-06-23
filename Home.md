@@ -4,6 +4,8 @@
 
 The **/src/ontology/foodon-edit.owl** is the main OWL file to be edited using Protege or by hand.  Files in /src/ontology/imports/ folder that can be edited by hand are the Ontofox specification files (ending in .txt) which prepare the import of terms from other OBOFoundry.org ontologies into the corresponding [ontology]_import.owl files.
 
+**TO DO: Explain /src/ontology/imports/robot/ files and their parent.**
+
 ## To build (regenerate) the FoodOn release files
 
 1) Open a linux terminal and cd to the FoodOn github repo's /src/ontology/ folder
