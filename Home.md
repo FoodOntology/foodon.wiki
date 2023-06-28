@@ -21,3 +21,13 @@ riot -v --validate foodon-validate.owl
 After a successful make build, you can test that robot is able to read genepio correctly via:
 
 robot convert -i foodon-merged.owl -o foodon.json
+
+If riot complains with an error: "JAXP00010001: The parser has encountered more than "64000" entity expansions in this document; this is the limit imposed by the JDK.", then adjust the "entityExpansionLimit" parameter, and rerun:
+
+export JVM_ARGS="$JVM_ARGS  -DentityExpansionLimit=250000"
+
+or prepend the call
+
+JVM_ARGS="$JVM_ARGS  -DentityExpansionLimit=2500000" riot --set
+ttl:entityExpansionLimit=0 --validate ../../foodon.owl
+
