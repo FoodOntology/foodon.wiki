@@ -16,11 +16,25 @@ For the day-to-day run commands (test run → real run → commit), see the [REA
 
 ## The files
 
-- **`plant_parts.tsv`**[plant parts tab](https://docs.google.com/spreadsheets/d/1zaF8gcZaU6_qejmh6NXPQoPXsi8vwmHCzCAK29VyDRM/edit#gid=204973855). The reusable "parts" any species can have. One row = one part, written as a template; e.g. one row's label is `{organism} bulb`, and `{organism}` gets swapped for whichever species uses it (onion bulb, garlic bulb, shallot bulb...). It comes from Google Sheets, re-downloaded fresh every run.
-- **`plants.tsv`**[plants tab](https://docs.google.com/spreadsheets/d/1zaF8gcZaU6_qejmh6NXPQoPXsi8vwmHCzCAK29VyDRM/edit#gid=1963371815). The species list, one row per species. This is the file you actually edit when adding a species or a term; see below. Comes from Google Sheets, re-downloaded fresh every run.
-- **` menus.tsv`** [menus tab](https://docs.google.com/spreadsheets/d/1zaF8gcZaU6_qejmh6NXPQoPXsi8vwmHCzCAK29VyDRM/edit#gid=459684437). The master list of every part option that can be picked in `plants.tsv`. You'll read this file to pick options, not edit it. Comes from Google Sheets, re-downloaded fresh every run.
-- **`id_mapping_table.tsv`** Holds FoodOn IDs that already exist, so a term that's already been given an ID gets that same ID again instead of a new one. This one is also mirrored on Google Sheets, in the **Plant IDs** tab, but unlike the three files above, the compile script does not pull it live from there. It only reads the local copy in this repo, and only the script itself (or a manual ID-reuse entry, see below) grows it.
-- **`id_integer.txt`** Just one number: the next FoodOn ID the script will hand out. Counts up by one every time a real run mints a brand-new ID. Never run `organism_parts.py` on its own against this file; always go through `run_organism_parts.sh` (see the README).
-- **`plant_parts.ofn`** The real, finished ontology file (ready to open in Protégé) that a real run produces. Doesn't exist until the first real run happens; gets overwritten each real run after that.
-- **`species_added_log.tsv`** local-only, real-run-only. Records, for every species, the date it was first ever compiled and which contributor added it (never touched again once a species has a row). Not pulled from or pushed to Google Sheets.
-- **`plant_compile_history.tsv`** local-only, real-run-only. One row gets appended every real run: date, how many species were compiled, how many total terms came out, how many of those were new, how many reused an existing ID, and who ran it. This is the one that answers "how many terms has the plant module produced over time" meant to actually be committed every time.
+This looks like a lot at once, but in everyday use you'll really only ever edit one file by hand. Everything else either gets read automatically, or gets written automatically by the script, you just commit whatever changed afterward. The groups below sort them by what you actually need to do with each one.
+
+### The one file you edit
+
+- **`plants.tsv`** [plants tab](https://docs.google.com/spreadsheets/d/1zaF8gcZaU6_qejmh6NXPQoPXsi8vwmHCzCAK29VyDRM/edit#gid=1963371815). The species list, one row per species. When you add a new species, or add a new term for a species that's already there, this is the file you open and type into. See [Adding a new species](#adding-a-new-species) below for exactly what to fill in.
+
+### Files you read, but never edit
+
+- **`plant_parts.tsv`** [plant parts tab](https://docs.google.com/spreadsheets/d/1zaF8gcZaU6_qejmh6NXPQoPXsi8vwmHCzCAK29VyDRM/edit#gid=204973855). The reusable "parts" any species can have. One row = one part, written as a template, e.g. one row's label is `{organism} bulb`, where `{organism}` gets swapped for whichever species uses it (onion bulb, garlic bulb, shallot bulb...). You don't need to touch this; just know it's where the wording of each term actually comes from.
+- **` menus.tsv`** [menus tab](https://docs.google.com/spreadsheets/d/1zaF8gcZaU6_qejmh6NXPQoPXsi8vwmHCzCAK29VyDRM/edit#gid=459684437). The master list of every part option you're allowed to pick in `plants.tsv`. You'll open this to copy an option's exact wording, not to change anything in it.
+
+Both of these come straight from Google Sheets, re-downloaded fresh every time the script runs, so they're always current.
+
+### Files the script updates for you
+
+After a real run, the script writes to all of these on its own. You never fill these in by hand; you just commit whatever changed once the run is done, the same way the script tells you to each time.
+
+- **`id_mapping_table.tsv`** Holds every FoodOn ID that's ever been given out, so a term that already has an ID gets that same ID again instead of a new one. A copy also lives on Google Sheets (the **Plant IDs** tab) for reference, but the script itself never reads from there, only from this local copy.
+- **`id_integer.txt`** Just one number: the next FoodOn ID the script will hand out. It counts up by one every time a real run mints a brand-new ID. Never run `organism_parts.py` directly against this file by itself; always go through `run_organism_parts.sh` (see the README) so this number stays correct.
+- **`plant_parts.ofn`** The finished ontology file, ready to open in Protégé. It doesn't exist until the first real run, and gets replaced every real run after that.
+- **`species_added_log.tsv`** A simple record of when each species was first ever compiled, and who added it.
+- **`plant_compile_history.tsv`** A running history, one new line every real run, of how many species and terms the Plant Template has produced over time.
